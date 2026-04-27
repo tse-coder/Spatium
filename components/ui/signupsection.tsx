@@ -44,7 +44,7 @@ export default function SignupSection({
             autoCapitalize="none"
             autoComplete="email"
             autoCorrect={false}
-            className="border-border/80 rounded-2xl border bg-background px-4 py-3.5 text-base text-foreground"
+            className="border-border/80 rounded-2xl border bg-background px-4 py-3.5 text-base text-foreground "
             keyboardType="email-address"
             placeholder="you@example.com"
             placeholderTextColor={colors.grey}
