@@ -1,15 +1,45 @@
-import { create } from 'zustand';
+import { Session } from '@supabase/supabase-js';
+import { useSyncExternalStore } from 'react';
 
-export interface BearState {
-  bears: number;
-  increasePopulation: () => void;
-  removeAllBears: () => void;
-  updateBears: (newBears: number) => void;
+type AuthState = {
+  session: Session | null;
+  isLoading: boolean;
+};
+
+type AuthListener = () => void;
+
+const authState: AuthState = {
+  session: null,
+  isLoading: true,
+};
+
+const listeners = new Set<AuthListener>();
+
+const emitChange = () => {
+  for (const listener of listeners) {
+    listener();
+  }
+};
+
+const setAuthState = (nextState: Partial<AuthState>) => {
+  authState.session = nextState.session ?? authState.session;
+  authState.isLoading = nextState.isLoading ?? authState.isLoading;
+  emitChange();
+};
+
+export const authStore = {
+  getState: () => authState,
+  setSession: (session: Session | null) => setAuthState({ session }),
+  setIsLoading: (isLoading: boolean) => setAuthState({ isLoading }),
+  subscribe: (listener: AuthListener) => {
+    listeners.add(listener);
+
+    return () => {
+      listeners.delete(listener);
+    };
+  },
+};
+
+export function useAuthStore<T>(selector: (state: AuthState) => T) {
+  return useSyncExternalStore(authStore.subscribe, () => selector(authStore.getState()));
 }
-
-export const useStore = create<BearState>((set) => ({
-  bears: 0,
-  increasePopulation: () => set((state) => ({ bears: state.bears + 1 })),
-  removeAllBears: () => set({ bears: 0 }),
-  updateBears: (newBears) => set({ bears: newBears }),
-}));

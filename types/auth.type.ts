@@ -27,3 +27,18 @@ export type Friendship = {
 
   createdAt: string;
 };
+
+export type AuthCredentials = {
+  email: string;
+  password: string;
+};
+
+export type SignupCredentials = AuthCredentials & {
+  firstName?: string;
+  lastName?: string;
+  redirectTo?: string;
+};
+
+export type GoogleOAuthParams = {
+  redirectTo: string;
+};
