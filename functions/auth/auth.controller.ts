@@ -1,6 +1,10 @@
 import { AuthCredentials } from '@/types/auth.type';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
 
 import * as authService from './auth.service';
+
+WebBrowser.maybeCompleteAuthSession();
 
 type SignupWithConfirmCredentials = AuthCredentials & {
   confirmPassword: string;
@@ -79,4 +83,25 @@ export const logout = async (): Promise<AuthResult> => {
   }
 
   return { ok: true, message: 'Logged out successfully.' };
+};
+
+export const googleOAuth = async (): Promise<AuthResult> => {
+  const redirectTo = Linking.createURL('/home');
+  const { data, error } = await authService.googleOAuth({ redirectTo });
+
+  if (error) {
+    return { ok: false, message: error.message || 'Unable to start Google sign-in right now.' };
+  }
+
+  if (!data?.url) {
+    return { ok: false, message: 'Google sign-in could not be started.' };
+  }
+
+  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+
+  if (result.type !== 'success') {
+    return { ok: false, message: 'Google sign-in was cancelled.' };
+  }
+
+  return { ok: true, message: 'Google sign-in completed successfully.' };
 };

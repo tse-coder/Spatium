@@ -8,6 +8,7 @@ import SignupSection from '@/components/ui/signupsection';
 import { Icon } from '@/components/nativewindui/Icon';
 import { Text } from '@/components/nativewindui/Text';
 import {
+  googleOAuth as googleOAuthController,
   login as loginController,
   signup as signupController,
 } from '@/functions/auth/auth.controller';
@@ -71,6 +72,26 @@ export default function LoginScreen() {
     }
   };
 
+  const handleGoogleLogin = async () => {
+    try {
+      setIsSubmitting(true);
+      setAuthMessage('');
+      setIsAuthError(false);
+
+      const result = await googleOAuthController();
+
+      if (!result.ok) {
+        setIsAuthError(true);
+        setAuthMessage(result.message);
+        return;
+      }
+
+      setAuthMessage(result.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   if (isLoading) return null;
 
   if (session) return <Redirect href="/home" />;
@@ -83,14 +104,12 @@ export default function LoginScreen() {
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
+        showsVerticalScrollIndicator={false}>
         <View className="flex-1 justify-between px-5 py-6">
-
           {/* 🌅 Background decorative blobs */}
-          <View className="absolute -top-10 -left-10 h-48 w-48 rounded-full bg-orange-300 opacity-20" />
-          <View className="absolute top-32 -right-16 h-64 w-64 rounded-full bg-orange-400 opacity-15" />
-          <View className="absolute bottom-0 left-0 right-0 h-40 bg-orange-200 opacity-20 rounded-t-[60px]" />
+          <View className="absolute -left-10 -top-10 h-48 w-48 rounded-full bg-orange-300 opacity-20" />
+          <View className="absolute -right-16 top-32 h-64 w-64 rounded-full bg-orange-400 opacity-15" />
+          <View className="absolute bottom-0 left-0 right-0 h-40 rounded-t-[60px] bg-orange-200 opacity-20" />
 
           {/* HEADER */}
           <View className="items-center pt-8">
@@ -100,16 +119,14 @@ export default function LoginScreen() {
 
             <Text
               variant="largeTitle"
-              className="text-center font-semibold tracking-tight text-gray-900"
-            >
+              className="text-center font-semibold tracking-tight text-gray-900">
               Welcome back
             </Text>
 
             <Text
               color="tertiary"
               variant="subhead"
-              className="mt-3 text-center leading-6 text-gray-600"
-            >
+              className="mt-3 text-center leading-6 text-gray-600">
               Sign in to continue managing your personal map.
             </Text>
           </View>
@@ -118,10 +135,7 @@ export default function LoginScreen() {
           {authMessage ? (
             <Text
               variant="subhead"
-              className={`mt-4 text-center ${
-                isAuthError ? 'text-red-500' : 'text-green-600'
-              }`}
-            >
+              className={`mt-4 text-center ${isAuthError ? 'text-red-500' : 'text-green-600'}`}>
               {authMessage}
             </Text>
           ) : null}
@@ -153,6 +167,7 @@ export default function LoginScreen() {
               setRememberMe={setRememberMe}
               isSubmitting={isSubmitting}
               onSubmit={handleLogin}
+              onGoogleSubmit={handleGoogleLogin}
               onSwitchToSignup={() => setIsSignup(true)}
             />
           )}

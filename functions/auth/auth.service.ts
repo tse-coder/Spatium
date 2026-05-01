@@ -1,7 +1,6 @@
 import { supabase } from '@/supabase/client';
 import { AuthCredentials, GoogleOAuthParams, SignupCredentials } from '@/types/auth.type';
 
-
 export const login = async ({ email, password }: AuthCredentials) => {
   return supabase.auth.signInWithPassword({ email, password });
 };
@@ -35,6 +34,7 @@ export const googleOAuth = async ({ redirectTo }: GoogleOAuthParams) => {
     provider: 'google',
     options: {
       redirectTo,
+      skipBrowserRedirect: true,
     },
   });
 };

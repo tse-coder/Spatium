@@ -17,6 +17,7 @@ type LoginSectionProps = {
   setRememberMe: React.Dispatch<React.SetStateAction<boolean>>;
   isSubmitting: boolean;
   onSubmit: () => void;
+  onGoogleSubmit: () => void;
   onSwitchToSignup: () => void;
 };
 
@@ -30,6 +31,7 @@ export default function LoginSection({
   setRememberMe,
   isSubmitting,
   onSubmit,
+  onGoogleSubmit,
   onSwitchToSignup,
 }: LoginSectionProps) {
   return (
@@ -125,6 +127,24 @@ export default function LoginSection({
           disabled={isSubmitting}
           onPress={onSubmit}>
           <Text className="font-semibold text-white">Log in</Text>
+        </Button>
+
+        <View className="flex-row items-center gap-3 py-1">
+          <View className="h-px flex-1 bg-orange-200" />
+          <Text variant="caption1" color="tertiary" className="uppercase tracking-[0.35em]">
+            or
+          </Text>
+          <View className="h-px flex-1 bg-orange-200" />
+        </View>
+
+        <Button
+          size="lg"
+          variant="secondary"
+          className="w-full rounded-2xl bg-white"
+          disabled={isSubmitting}
+          onPress={onGoogleSubmit}>
+          <View className="h-4 w-4 rounded-full border border-orange-300 bg-white" />
+          <Text className="font-semibold">Continue with Google</Text>
         </Button>
 
         {/* FOOTER */}
