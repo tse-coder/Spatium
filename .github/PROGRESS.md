@@ -1,11 +1,11 @@
-# Captionate — Progress Tracker
+# Spatium — Progress Tracker
 
 The agent updates this file after every completed task.
 Check boxes as tasks are completed. Never delete rows — mark them done.
 
 ---
 
-## Current focus: Phase 1 — Authentication
+## Current focus: Phase 2 — Friend System
 
 ---
 
@@ -14,21 +14,39 @@ Check boxes as tasks are completed. Never delete rows — mark them done.
 > Branch: `phase/1-auth`
 
 - [x] Supabase project created and credentials added to `.env.local`
-- [ ] Supabase client singleton created at `/lib/supabase.ts`
-- [ ] TypeScript types created for `User` in `/types/user.ts`
-- [ ] `authService.ts` — signUp with email + password
-- [ ] `authService.ts` — signIn with email + password
-- [ ] `authService.ts` — signOut
-- [ ] `authService.ts` — getSession (restore on app load)
-- [ ] `authStore.ts` — Zustand store with user, session, loading, error
-- [ ] `useAuth.ts` — hook wrapping store + service
-- [ ] Sign up screen `/app/(auth)/signup.tsx`
-- [ ] Login screen `/app/(auth)/login.tsx`
+- [x] Supabase client singleton created at `/lib/supabase.ts`
+- [x] TypeScript types created for `User` in `/types/user.ts`
+- [x] `authService.ts` — signUp with email + password
+- [x] `authService.ts` — signIn with email + password
+- [x] `authService.ts` — signOut
+- [x] `authService.ts` — getSession (restore on app load)
+- [x] `authStore.ts` — Zustand store with user, session, loading, error
+- [x] `useAuth.ts` — hook wrapping store + service
+- [x] Sign up screen `/app/(auth)/signup.tsx`
+- [x] Login screen `/app/(auth)/login.tsx`
 - [x] Google OAuth sign-in button and flow
-- [ ] Auth redirect logic — unauthenticated users land on login
-- [ ] Auth redirect logic — authenticated users land on map tab
-- [ ] User profile row auto-created in `users` table on sign up (via Supabase function or trigger)
-- [ ] Basic profile screen `/app/(tabs)/profile.tsx` — shows username + avatar
+- [x] Auth redirect logic — unauthenticated users land on login
+- [x] Auth redirect logic — authenticated users land on map tab
+- [x] User profile row auto-created in `users` table on sign up (via Supabase function or trigger)
+- [x] Basic profile screen `/app/(tabs)/profile.tsx` — shows username + avatar
+
+## Phase 2 — Friend System
+
+> Branch: `phase/2-friends`
+
+- [x] TypeScript types for `Friendship` in `/types/friendship.ts`
+- [x] `friendService.ts` — sendFriendRequest(addresseeId)
+- [x] `friendService.ts` — acceptFriendRequest(friendshipId)
+- [x] `friendService.ts` — declineFriendRequest(friendshipId)
+- [x] `friendService.ts` — getFriends() — bidirectional query
+- [x] `friendService.ts` — getPendingRequests() — incoming only
+- [x] `friendStore.ts` — Zustand store with friends list + pending requests
+- [x] `useFriends.ts` — hook
+- [ ] Search screen — find users by username
+- [ ] Friend request UI — send button on user profile
+- [ ] Pending requests screen — accept / decline UI
+- [ ] Friends list screen
+- [ ] RLS policies — users can only see their own friendships
 
 ---
 

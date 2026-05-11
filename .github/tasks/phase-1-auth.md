@@ -136,12 +136,12 @@ Call `authService` to insert into `users` table immediately after successful sig
 
 ## Definition of done
 
-- [ ] User can sign up with email + password + username
-- [ ] User can sign in with Google OAuth
-- [ ] User can log in and is redirected to map
-- [ ] Session persists across app restarts
-- [ ] Unauthenticated users cannot access map or any tab
-- [ ] User row exists in `users` table after sign up
-- [ ] Sign out clears session and redirects to login
-- [ ] All TypeScript compiles with no errors
+- [x] User can sign up with email + password + username
+- [x] User can sign in with Google OAuth
+- [x] User can log in and is redirected to map
+- [x] Session persists across app restarts
+- [x] Unauthenticated users cannot access map or any tab
+- [x] User row exists in `users` table after sign up
+- [x] Sign out clears session and redirects to login
+- [x] All TypeScript compiles with no errors
 - [ ] No hardcoded credentials anywhere

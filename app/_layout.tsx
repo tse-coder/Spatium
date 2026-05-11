@@ -4,7 +4,7 @@ import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 
 import { ThemeProvider as NavThemeProvider } from '@react-navigation/native';
 import * as Device from 'expo-device';
-import { Link, Stack } from 'expo-router';
+import { Link, Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform, Pressable } from 'react-native';
@@ -13,9 +13,9 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Icon } from '@/components/nativewindui/Icon';
 import { ThemeToggle } from '@/components/nativewindui/ThemeToggle';
 import { cn } from '@/lib/cn';
+import { useRouteController } from '@/lib/navigation/useRouteController';
+import { useAuth } from '../features/auth/useAuth';
 import { useColorScheme } from '@/lib/useColorScheme';
-import { supabase } from '@/supabase/client';
-import { authStore } from '@/store/auth.store';
 import { NAV_THEME } from '@/theme';
 
 export {
@@ -27,38 +27,31 @@ const isIos26 = Platform.select({ default: false, ios: Device.osVersion?.startsW
 
 export default function RootLayout() {
   const { colorScheme, isDarkColorScheme } = useColorScheme();
+  const { session, loading, initializeAuth } = useAuth();
+
+  console.log('[RootLayout] session:', session, 'loading:', loading);
+  useRouteController({ hasSession: Boolean(session), loading });
 
   useEffect(() => {
-    let isMounted = true;
+    let unsubscribe: (() => void) | void;
 
-    const loadSession = async () => {
-      try {
-        const { data } = await supabase.auth.getSession();
-
-        if (!isMounted) {
-          return;
-        }
-
-        authStore.setSession(data.session);
-      } finally {
-        if (isMounted) {
-          authStore.setIsLoading(false);
-        }
-      }
+    const setup = async () => {
+      console.log('[RootLayout] initializing auth');
+      unsubscribe = await initializeAuth();
     };
 
-    void loadSession();
-
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      authStore.setSession(session);
-      authStore.setIsLoading(false);
-    });
+    void setup();
 
     return () => {
-      isMounted = false;
-      data.subscription.unsubscribe();
+      if (unsubscribe) {
+        unsubscribe();
+      }
     };
-  }, []);
+  }, [initializeAuth]);
+
+  if (loading) {
+    return null;
+  }
 
   return (
     <>
@@ -73,8 +66,8 @@ export default function RootLayout() {
           <NavThemeProvider value={NAV_THEME[colorScheme]}>
             <Stack>
               <Stack.Screen name="index" options={INDEX_OPTIONS} />
-              <Stack.Screen name="login" options={INDEX_OPTIONS} />
-              <Stack.Screen name="home" options={INDEX_OPTIONS} />
+              <Stack.Screen name="(auth)" options={INDEX_OPTIONS} />
+              <Stack.Screen name="(tabs)" options={INDEX_OPTIONS} />
               <Stack.Screen name="modal" options={MODAL_OPTIONS} />
             </Stack>
           </NavThemeProvider>

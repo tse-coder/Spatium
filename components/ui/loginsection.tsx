@@ -3,6 +3,7 @@ import { View, TextInput, Pressable } from 'react-native';
 import { Text } from '../nativewindui/Text';
 import { Button } from '../nativewindui/Button';
 import { Icon } from '../nativewindui/Icon';
+import GoogleIcon from './GoogleIcon';
 
 type LoginSectionProps = {
   colors: {
@@ -35,7 +36,7 @@ export default function LoginSection({
   onSwitchToSignup,
 }: LoginSectionProps) {
   return (
-    <View className="mt-10 rounded-[28px] border border-orange-100 bg-orange-50/60 px-5 py-6 shadow-lg shadow-orange-100/50 dark:border-orange-900/30 dark:bg-orange-950/20">
+    <View className="mt-10 rounded-[28px] border border-slate-200 bg-white px-5 py-6 shadow-sm">
       <View className="gap-5">
         {/* EMAIL */}
         <View>
@@ -54,9 +55,9 @@ export default function LoginSection({
             value={email}
             onChangeText={setEmail}
             style={{
-              backgroundColor: '#fffaf5',
+              backgroundColor: '#ffffff',
               borderWidth: 1,
-              borderColor: '#f3e8ff',
+              borderColor: '#e5e7eb',
               borderRadius: 16,
               paddingHorizontal: 16,
               paddingVertical: 14,
@@ -84,9 +85,9 @@ export default function LoginSection({
             value={password}
             onChangeText={setPassword}
             style={{
-              backgroundColor: '#fffaf5',
+              backgroundColor: '#ffffff',
               borderWidth: 1,
-              borderColor: '#f3e8ff',
+              borderColor: '#e5e7eb',
               borderRadius: 16,
               paddingHorizontal: 16,
               paddingVertical: 14,
@@ -104,7 +105,7 @@ export default function LoginSection({
             onPress={() => setRememberMe((current) => !current)}>
             <View
               className={`h-5 w-5 items-center justify-center rounded-md border ${
-                rememberMe ? 'border-orange-500 bg-orange-500' : 'border-orange-200 bg-orange-50'
+                rememberMe ? 'border-slate-900 bg-slate-900' : 'border-slate-300 bg-white'
               }`}>
               {rememberMe ? <Icon name="checkmark" size={12} color="white" /> : null}
             </View>
@@ -114,7 +115,7 @@ export default function LoginSection({
             </Text>
           </Pressable>
 
-          <Text variant="subhead" className="text-orange-500">
+          <Text variant="subhead" className="text-slate-600">
             Forgot password?
           </Text>
         </View>
@@ -123,29 +124,29 @@ export default function LoginSection({
         <Button
           size="lg"
           variant="primary"
-          className="mt-2 w-full rounded-2xl bg-orange-500 shadow-lg shadow-orange-200"
+          className="mt-2 w-full rounded-2xl bg-slate-900 shadow-lg shadow-black/10"
           disabled={isSubmitting}
           onPress={onSubmit}>
           <Text className="font-semibold text-white">Log in</Text>
         </Button>
 
         <View className="flex-row items-center gap-3 py-1">
-          <View className="h-px flex-1 bg-orange-200" />
+          <View className="h-px flex-1 bg-slate-200" />
           <Text variant="caption1" color="tertiary" className="uppercase tracking-[0.35em]">
             or
           </Text>
-          <View className="h-px flex-1 bg-orange-200" />
+          <View className="h-px flex-1 bg-slate-200" />
         </View>
 
-        <Button
-          size="lg"
-          variant="secondary"
-          className="w-full rounded-2xl bg-white"
-          disabled={isSubmitting}
-          onPress={onGoogleSubmit}>
-          <View className="h-4 w-4 rounded-full border border-orange-300 bg-white" />
-          <Text className="font-semibold">Continue with Google</Text>
-        </Button>
+        <View className="items-center">
+          <Pressable
+            onPress={onGoogleSubmit}
+            disabled={isSubmitting}
+            className="h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm"
+            accessibilityLabel="Continue with Google">
+            <GoogleIcon size={20} />
+          </Pressable>
+        </View>
 
         {/* FOOTER */}
         <View className="flex-row items-center justify-center gap-1 pt-2">

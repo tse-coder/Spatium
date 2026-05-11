@@ -1,4 +1,4 @@
-# Captionate — Project Context
+# Spatium — Project Context
 
 Single source of truth for the entire project. The agent reads this every session.
 

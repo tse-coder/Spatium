@@ -14,7 +14,7 @@ export type FriendRequest = {
   senderId: string;
   receiverId: string;
 
-  status: "pending" | "accepted" | "rejected";
+  status: 'pending' | 'accepted' | 'rejected';
 
   createdAt: string;
 };
@@ -34,8 +34,7 @@ export type AuthCredentials = {
 };
 
 export type SignupCredentials = AuthCredentials & {
-  firstName?: string;
-  lastName?: string;
+  username?: string;
   redirectTo?: string;
 };
 
